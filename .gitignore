@@ -1,0 +1,24 @@
+# AI Backend — Python / Flask
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+venv/
+env/
+.env
+# NOTE: .keras model files are intentionally tracked for Render deployment
+*.h5
+*.pkl
+*.joblib
+*.onnx
+# uploads/ folder — keep the directory but ignore its contents
+uploads/*
+!uploads/.gitkeep
+*.log
+.DS_Store
+Thumbs.db
+.venv

@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: smartkrishi-ai
+    runtime: python
+    region: singapore  # closest to India
+    plan: free
+    rootDir: aibackend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --timeout 120 --workers 1
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: FLASK_DEBUG
+        value: "0"
+      - key: PLANT_DISEASE_MODEL_PATH
+        value: models/plant_disease_model.tflite
+      - key: WEATHER_PREDICTION_MODEL_PATH
+        value: models/weather_prediction_model.keras
+      - key: OPENWEATHER_API_KEY
+        sync: false  # set manually in Render dashboard
+      - key: ALLOWED_ORIGINS
+        sync: false  # set manually in Render dashboard (your frontend URL)
